@@ -8,8 +8,7 @@
 В процессе:
     — заполняются поля ввода (логин, пароль, форма оформления);
     — нажимаются кнопки (Login, Add to cart, Checkout, Finish, Logout);
-    — выполняется скролл страницы по локатору;
-    — сохраняются скриншоты в каталоге screenshots/.
+    — выполняется скролл страницы по локатору.
 """
 from __future__ import annotations
 
@@ -67,7 +66,6 @@ class SmokeTestSauceDemo(unittest.TestCase):
         page = LoginPage(self.driver)
         page.open()
         self.assertTrue(page.is_visible(page.LOGO))
-        page.screenshot("01_login_page")
 
     def test_tc_web_02_login_invalid_credentials(self):
         """TC-WEB-02: вход с неверными данными показывает ошибку."""
@@ -75,7 +73,6 @@ class SmokeTestSauceDemo(unittest.TestCase):
         page.open()
         page.login("wrong_user", "wrong_password")
         self.assertIn("Username and password", page.error_text())
-        page.screenshot("02_login_invalid")
 
     def test_tc_web_03_login_locked_user(self):
         """TC-WEB-03: заблокированный пользователь получает ошибку."""
@@ -83,7 +80,6 @@ class SmokeTestSauceDemo(unittest.TestCase):
         page.open()
         page.login("locked_out_user", VALID_PASSWORD)
         self.assertIn("locked out", page.error_text())
-        page.screenshot("03_login_locked")
 
     def test_tc_web_04_login_success(self):
         """TC-WEB-04: успешный вход открывает страницу Products."""
@@ -92,7 +88,6 @@ class SmokeTestSauceDemo(unittest.TestCase):
         login.login(VALID_USER, VALID_PASSWORD)
         inventory = InventoryPage(self.driver)
         self.assertEqual(inventory.header_text(), "Products")
-        inventory.screenshot("04_inventory")
 
     # --------------------------------------------------------- catalog
     def test_tc_web_05_inventory_has_six_items(self):
@@ -105,14 +100,12 @@ class SmokeTestSauceDemo(unittest.TestCase):
         inventory = InventoryPage(self.driver)
         inventory.scroll_to(inventory.FOOTER)
         self.assertTrue(inventory.is_visible(inventory.FOOTER))
-        inventory.screenshot("06_scroll_footer")
 
     def test_tc_web_07_sort_price_low_to_high(self):
         """TC-WEB-07: сортировка каталога по цене (возрастание)."""
         inventory = InventoryPage(self.driver)
         inventory.sort_by("Price (low to high)")
         self.assertEqual(inventory.first_product_price(), "$7.99")
-        inventory.screenshot("07_sort_price")
 
     # ---------------------------------------------------------- cart
     def test_tc_web_08_add_to_cart(self):
@@ -120,7 +113,6 @@ class SmokeTestSauceDemo(unittest.TestCase):
         inventory = InventoryPage(self.driver)
         inventory.add_to_cart("Sauce Labs Backpack")
         self.assertEqual(inventory.cart_badge_value(), "1")
-        inventory.screenshot("08_add_to_cart")
 
     def test_tc_web_09_remove_from_cart(self):
         """TC-WEB-09: удаление товара из каталога обнуляет счётчик."""
@@ -144,13 +136,11 @@ class SmokeTestSauceDemo(unittest.TestCase):
 
         overview = CheckoutOverviewPage(self.driver)
         overview.scroll_to(overview.FINISH_BUTTON)
-        overview.screenshot("10a_checkout_overview")
         overview.finish()
 
         complete = CheckoutCompletePage(self.driver)
         self.assertEqual(complete.header_text().lower(),
                          "thank you for your order!")
-        complete.screenshot("10b_checkout_complete")
 
     # -------------------------------------------------------- logout
     def test_tc_web_11_logout(self):
@@ -160,7 +150,6 @@ class SmokeTestSauceDemo(unittest.TestCase):
         inventory.logout()
         login = LoginPage(self.driver)
         self.assertTrue(login.is_visible(login.LOGO))
-        login.screenshot("11_logout")
 
 
 if __name__ == "__main__":

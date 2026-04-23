@@ -4,9 +4,7 @@
     python run_smoke.py             # headless (по умолчанию)
     set HEADLESS=0 && python run_smoke.py   # с открытым окном браузера
 
-Результаты:
-    * отчёт unittest печатается в консоль;
-    * скриншоты складываются в каталог screenshots/.
+Результат: отчёт unittest печатается в консоль.
 """
 from __future__ import annotations
 

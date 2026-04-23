@@ -11,13 +11,12 @@
 ```
 LAB_WEB/
 ├── pages/                  # Page Object-классы
-│   ├── base_page.py        # общие действия (fill / click / scroll / screenshot)
+│   ├── base_page.py        # общие действия (fill / click / scroll / waits)
 │   ├── login_page.py       # страница авторизации
 │   ├── inventory_page.py   # каталог товаров
 │   └── cart_page.py        # корзина и шаги оформления заказа
 ├── tests/
 │   └── test_smoke.py       # 11 дымовых тест-кейсов
-├── screenshots/            # создаётся автоматически
 ├── run_smoke.py            # запускалка
 ├── requirements.txt
 └── README.md
@@ -49,10 +48,8 @@ set HEADLESS=0
 python run_smoke.py
 ```
 
-После прогона:
-* в консоли — отчёт unittest со списком пройденных / упавших кейсов;
-* в каталоге `screenshots/` — PNG-снимки ключевых шагов
-  (имя вида `YYYYMMDD_HHMMSS_<тег>.png`).
+После прогона в консоли выводится отчёт unittest со списком
+пройденных / упавших кейсов.
 
 ## Чек-лист тестов
 
@@ -74,7 +71,6 @@ python run_smoke.py
 
 * **Заполнение полей ввода** — логин/пароль (TC-02..04), форма Checkout (TC-10);
 * **Нажатие кнопок** — Login, Add / Remove, Checkout, Continue, Finish, Logout;
-* **Скриншоты** — сохраняются на ключевых шагах каждого кейса;
 * **Скролл по локатору** — TC-WEB-06 (к `.footer`) и TC-WEB-10 (к кнопке Finish).
 
 ## Тестовые данные

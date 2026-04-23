@@ -1,20 +1,13 @@
 """Базовый Page Object с вспомогательными методами."""
 from __future__ import annotations
 
-import os
 import time
-from datetime import datetime
 
 from selenium.webdriver.common.by import By
 from selenium.webdriver.remote.webdriver import WebDriver
 from selenium.webdriver.remote.webelement import WebElement
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
-
-SCREENSHOT_DIR = os.path.join(
-    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-    "screenshots",
-)
 
 
 class BasePage:
@@ -72,11 +65,3 @@ class BasePage:
             element,
         )
         time.sleep(0.2)  # короткая пауза для рендера
-
-    # ------------------------------------------------------------ screenshot
-    def screenshot(self, name: str) -> str:
-        os.makedirs(SCREENSHOT_DIR, exist_ok=True)
-        ts = datetime.now().strftime("%Y%m%d_%H%M%S")
-        path = os.path.join(SCREENSHOT_DIR, f"{ts}_{name}.png")
-        self.driver.save_screenshot(path)
-        return path
